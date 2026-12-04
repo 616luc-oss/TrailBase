@@ -3,196 +3,417 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#244b38">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TrailBase">
+<meta name="description" content="Personal outdoor equipment and trip management">
+<link rel="manifest" href="./manifest.json">
 <title>TrailBase – Outdoor Gear Manager</title>
-<link rel="manifest" href="manifest.json">
 <style>
+:root {
+  --green:#244b38;
+  --green2:#315b40;
+  --background:#f3f3ec;
+  --card:#fff;
+  --text:#25372c;
+  --muted:#788477;
+  --border:#e2e7df;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f3f3ec;color:#25372c;font-family:Arial,sans-serif}
-header{background:#244b38;color:white;padding:22px 18px}
-header h1{margin:0;font-size:26px}
+body{
+ margin:0;background:var(--background);color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ padding-bottom:env(safe-area-inset-bottom);
+}
+header{
+ background:var(--green);color:white;
+ padding:calc(20px + env(safe-area-inset-top)) 18px 20px;
+}
+header h1{margin:0;font-size:27px;letter-spacing:1px}
 header p{margin:6px 0 0;font-size:13px;color:#d5e3d7}
-main{max-width:700px;margin:auto;padding:16px}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:18px}
-button{cursor:pointer;border:0;border-radius:9px;padding:12px;background:#315b40;color:white;font-weight:bold}
-nav button{background:#dce5d9;color:#244b38}
-nav button.active{background:#315b40;color:white}
-.card{background:white;border-radius:13px;padding:16px;margin-bottom:13px;box-shadow:0 2px 8px #0000000b}
-h2{font-size:19px;margin:4px 0 14px}
-h3{font-size:15px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #ccd4ca;border-radius:8px;margin:5px 0 12px;font:inherit;background:white}
-label{font-size:13px;font-weight:bold}
+main{max-width:700px;margin:auto;padding:15px}
+nav{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:7px;margin-bottom:16px;
+}
+button{
+ cursor:pointer;border:0;border-radius:10px;
+ padding:12px;background:var(--green2);
+ color:white;font-weight:650;font-size:14px;
+}
+button:active{opacity:.75}
+nav button{background:#dce5d9;color:var(--green)}
+nav button.active{background:var(--green2);color:white}
+.card{
+ background:var(--card);border-radius:14px;
+ padding:16px;margin-bottom:13px;
+ box-shadow:0 2px 8px #00000008;
+}
+h2{font-size:19px;margin:3px 0 15px}
+h3{font-size:15px;margin:4px 0 12px}
+label{font-size:13px;font-weight:650}
+input,select,textarea{
+ width:100%;padding:12px;margin:6px 0 13px;
+ border:1px solid #ccd4ca;border-radius:9px;
+ font:inherit;background:white;color:var(--text);
+}
+input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--green2)}
+textarea{resize:vertical}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.small{font-size:12px;color:#788477}
-.item{padding:12px 0;border-bottom:1px solid #e8ebe5}
+.stat{font-size:24px;font-weight:750}
+.statbox{background:var(--green2);color:white;padding:15px;border-radius:11px}
+.small{font-size:12px;color:var(--muted)}
+.item{padding:12px 0;border-bottom:1px solid var(--border)}
 .item:last-child{border:0}
-.hidden{display:none}
-.stat{font-size:25px;font-weight:bold}
-.statbox{background:#315b40;color:white;padding:14px;border-radius:10px}
-.delete{background:#eee;color:#944}
+.hidden{display:none!important}
+.delete{background:#f3e9e6;color:#963f32;padding:8px 10px}
+.secondary{background:#e4eae1;color:var(--green)}
+.progress{height:9px;border-radius:10px;background:#e6ebe4;overflow:hidden}
+.progress div{height:100%;background:#43865b;width:0;transition:width .2s}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
 </style>
 </head>
 <body>
 <header>
-<h1>🏕️ TRAILBASE</h1>
-<p>Your personal outdoor equipment manager</p>
+ <h1>🏕️ TRAILBASE</h1>
+ <p>Your personal outdoor equipment manager</p>
 </header>
+
 <main>
 <nav>
-<button class="active" data-page="home">Home</button>
-<button data-page="gear">Equipment</button>
-<button data-page="packing">Packing</button>
-<button data-page="weight">Weight</button>
-<button data-page="journal">Trips</button>
-<button data-page="backup">Backup</button>
+ <button class="active" data-page="home">Home</button>
+ <button data-page="gear">Equipment</button>
+ <button data-page="packing">Packing</button>
+ <button data-page="weight">Weight</button>
+ <button data-page="journal">Trips</button>
+ <button data-page="backup">Backup</button>
 </nav>
 
 <section id="home">
-<div class="card">
-<h2>Ready for the trail?</h2>
-<div class="row">
-<div><div class="stat" id="count">0</div><div class="small">Equipment items</div></div>
-<div><div class="stat" id="base">0 g</div><div class="small">Base weight</div></div>
-<div><div class="stat" id="packed">0</div><div class="small">Packed</div></div>
-</div>
-</div>
-<div class="card">
-<h2>Welcome to TrailBase</h2>
-<p>Keep track of your outdoor equipment, prepare for adventures and record your trips.</p>
-<p class="small">Your equipment records are stored locally in this browser.</p>
-</div>
+ <div class="card">
+  <h2>Ready for the trail?</h2>
+  <div class="row">
+   <div><div class="stat" id="count">0</div><div class="small">Equipment items</div></div>
+   <div><div class="stat" id="base">0 g</div><div class="small">Base weight</div></div>
+   <div><div class="stat" id="packed">0</div><div class="small">Packed</div></div>
+  </div>
+ </div>
+ <div class="card">
+  <h2>Welcome to TrailBase</h2>
+  <p>Keep track of your outdoor equipment, prepare for adventures and record your trips.</p>
+  <p class="small">Your records are stored locally in this browser.</p>
+ </div>
+ <div class="card">
+  <h3>Quick access</h3>
+  <button style="width:100%;margin-bottom:8px" data-jump="gear">+ Add equipment</button>
+  <button style="width:100%" class="secondary" data-jump="packing">Open packing list</button>
+ </div>
 </section>
 
 <section id="gear" class="hidden">
-<div class="card">
-<h2>Equipment inventory</h2>
-<label>Equipment name</label>
-<input id="name" placeholder="e.g. Backpack">
-<label>7 C's category</label>
-<select id="category">
-<option>Carry</option><option>Cutting</option>
-<option>Combustion</option><option>Cover</option>
-<option>Container</option><option>Cordage</option>
-</select>
-<label>Weight in grams</label>
-<input id="weight" type="number" min="0" placeholder="850">
-<label>Storage location</label>
-<input id="location" placeholder="Gear cupboard">
-<button id="add" style="width:100%">Add equipment</button>
-</div>
-<div class="card">
-<input id="search" placeholder="Search equipment">
-<div id="items"></div>
-</div>
+ <div class="card">
+  <h2>Equipment inventory</h2>
+  <label>Equipment name</label>
+  <input id="name" placeholder="e.g. Lightweight tent">
+  <label>7 C's category</label>
+  <select id="category">
+   <option>Carry</option>
+   <option>Cutting</option>
+   <option>Combustion</option>
+   <option>Cover</option>
+   <option>Container</option>
+   <option>Cordage</option>
+  </select>
+  <label>Weight in grams</label>
+  <input id="weight" type="number" min="0" placeholder="850">
+  <label>Quantity</label>
+  <input id="quantity" type="number" min="1" value="1">
+  <label>Storage location</label>
+  <input id="location" placeholder="Gear cupboard">
+  <button id="add" style="width:100%">Add equipment</button>
+ </div>
+ <div class="card">
+  <h3>Your equipment</h3>
+  <input id="search" placeholder="Search equipment...">
+  <select id="filter">
+   <option value="">All categories</option>
+   <option>Carry</option><option>Cutting</option>
+   <option>Combustion</option><option>Cover</option>
+   <option>Container</option><option>Cordage</option>
+  </select>
+  <div id="items"></div>
+ </div>
 </section>
 
 <section id="packing" class="hidden">
-<div class="card">
-<h2>Packing list</h2>
-<input id="trip" placeholder="Trip name">
-<button id="make">Add all equipment</button>
-<div id="list"></div>
-</div>
+ <div class="card">
+  <h2>Packing list</h2>
+  <label>Trip name</label>
+  <input id="trip" placeholder="e.g. Weekend backpacking trip">
+  <div class="row">
+   <span class="small" id="progressText">0 of 0 packed</span>
+   <strong id="progressPercent">0%</strong>
+  </div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <br>
+  <button id="make" style="width:100%">Add all equipment</button>
+  <button id="clear" class="secondary" style="width:100%;margin-top:8px">Clear packing checks</button>
+ </div>
+ <div class="card">
+  <h3>Items to pack</h3>
+  <div id="list"></div>
+ </div>
+ <button id="print" style="width:100%;margin-bottom:15px">Print packing list</button>
 </section>
 
 <section id="weight" class="hidden">
-<div class="card">
-<h2>Pack weight calculator</h2>
-<p>Base weight</p><div class="stat" id="base2">0 g</div>
-<label>Food weight (grams)</label><input id="food" type="number" value="0">
-<label>Water weight (grams)</label><input id="water" type="number" value="0">
-<label>Other consumables (grams)</label><input id="other" type="number" value="0">
-<hr>
-<h3>Total pack weight</h3><div class="stat" id="total">0 g</div>
-</div>
+ <div class="card">
+  <h2>Pack weight calculator</h2>
+  <div class="statbox">
+   <div class="small" style="color:#d5e3d7">BASE WEIGHT</div>
+   <div class="stat" id="base2">0 g</div>
+  </div>
+  <br>
+  <label>Food weight (grams)</label>
+  <input id="food" type="number" min="0" value="0">
+  <label>Water weight (grams)</label>
+  <input id="water" type="number" min="0" value="0">
+  <label>Other consumables (grams)</label>
+  <input id="other" type="number" min="0" value="0">
+  <hr>
+  <h3>Total pack weight</h3>
+  <div class="stat" id="total">0 g</div>
+ </div>
 </section>
 
 <section id="journal" class="hidden">
-<div class="card">
-<h2>Trip journal</h2>
-<input id="title" placeholder="Trip name">
-<input id="date" type="date">
-<textarea id="notes" rows="4" placeholder="Trip notes and reflections"></textarea>
-<button id="saveTrip">Save trip</button>
-</div>
-<div class="card" id="trips"></div>
+ <div class="card">
+  <h2>Trip journal</h2>
+  <label>Trip name</label>
+  <input id="title" placeholder="Trip name">
+  <label>Date</label>
+  <input id="date" type="date">
+  <label>Trip notes and reflections</label>
+  <textarea id="notes" rows="5" placeholder="Where did you go? What worked well? What would you change?"></textarea>
+  <button id="saveTrip" style="width:100%">Save trip</button>
+ </div>
+ <div class="card" id="trips"></div>
 </section>
 
 <section id="backup" class="hidden">
-<div class="card">
-<h2>Backup your data</h2>
-<p>Download a copy of your equipment, packing lists and trip journal.</p>
-<button id="export">Download backup</button>
-</div>
-<div class="card">
-<h2>Restore backup</h2>
-<input id="restore" type="file" accept=".json">
-<button id="import">Restore data</button>
-</div>
+ <div class="card">
+  <h2>Backup your data</h2>
+  <p>Download a copy of your equipment, packing lists and trip journal.</p>
+  <button id="export" style="width:100%">Download backup</button>
+ </div>
+ <div class="card">
+  <h2>Restore backup</h2>
+  <input id="restore" type="file" accept=".json,application/json">
+  <button id="import" style="width:100%">Restore data</button>
+ </div>
 </section>
+
+<footer>TRAILBASE · EXPLORE MORE. PACK SMARTER.</footer>
 </main>
+
 <script>
 const $=id=>document.getElementById(id);
-let gear=JSON.parse(localStorage.tbGear||"[]");
-let packing=JSON.parse(localStorage.tbPacking||"[]");
-let trips=JSON.parse(localStorage.tbTrips||"[]");
+const KEY="trailbase_v1";
+let gear=[],packing=[],trips=[];
+let extras={food:0,water:0,other:0};
+
+function load(){
+ try{
+  const d=JSON.parse(localStorage.getItem(KEY)||"{}");
+  gear=Array.isArray(d.gear)?d.gear:[];
+  packing=Array.isArray(d.packing)?d.packing:[];
+  trips=Array.isArray(d.trips)?d.trips:[];
+  extras=d.extras||extras;
+ }catch(e){alert("Unable to read saved data. Please restore a backup if available.")}
+}
 function save(){
-localStorage.tbGear=JSON.stringify(gear);
-localStorage.tbPacking=JSON.stringify(packing);
-localStorage.tbTrips=JSON.stringify(trips);
+ try{
+  localStorage.setItem(KEY,JSON.stringify({gear,packing,trips,extras}));
+ }catch(e){alert("Storage is full or unavailable. Please export a backup.")}
 }
-function grams(n){return Number(n).toLocaleString()+" g"}
-function base(){return gear.reduce((s,g)=>s+g.weight,0)}
+function grams(n){return Number(n||0).toLocaleString()+" g"}
+function base(){return gear.reduce((s,g)=>s+Number(g.weight||0)*Number(g.quantity||1),0)}
+function safe(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 function update(){
-$("count").textContent=gear.length;
-$("base").textContent=grams(base());
-$("base2").textContent=grams(base());
-$("packed").textContent=packing.filter(x=>x.done).length;
-$("total").textContent=grams(base()+Number($("food").value||0)+Number($("water").value||0)+Number($("other").value||0));
-$("items").innerHTML=gear.filter(g=>g.name.toLowerCase().includes($("search").value.toLowerCase())).map(g=>`<div class="item"><b>${escapeHTML(g.name)}</b><div class="small">${escapeHTML(g.category)} · ${grams(g.weight)} · ${escapeHTML(g.location)}</div><button class="delete" data-delete="${g.id}">Remove</button></div>`).join("")||"<p class='small'>No equipment added yet.</p>";
-$("list").innerHTML=packing.map(p=>`<div class="item"><label><input type="checkbox" data-check="${p.id}" ${p.done?"checked":""} style="width:auto">${escapeHTML(p.name)} · ${grams(p.weight)}</label></div>`).join("");
-$("trips").innerHTML="<h2>Past trips</h2>"+trips.map(t=>`<div class="item"><b>${escapeHTML(t.title)}</b><div class="small">${escapeHTML(t.date)}</div><p>${escapeHTML(t.notes)}</p></div>`).join("");
+ $("count").textContent=gear.length;
+ $("base").textContent=grams(base());
+ $("base2").textContent=grams(base());
+ $("packed").textContent=packing.filter(x=>x.done).length;
+ $("total").textContent=grams(base()+Number($("food").value||0)+Number($("water").value||0)+Number($("other").value||0));
+
+ $("food").value=extras.food;
+ $("water").value=extras.water;
+ $("other").value=extras.other;
+
+ const q=$("search").value.toLowerCase();
+ const cat=$("filter").value;
+ const filtered=gear.filter(g=>
+  g.name.toLowerCase().includes(q)&&(!cat||g.category===cat)
+ );
+
+ $("items").innerHTML=filtered.map(g=>`
+ <div class="item row">
+  <div style="flex:1;min-width:0">
+   <strong>${safe(g.name)}</strong>
+   <div class="small">${safe(g.category)} · ${grams(g.weight*g.quantity)} · ${safe(g.location)}</div>
+  </div>
+  <button class="delete" data-delete="${g.id}">Remove</button>
+ </div>`).join("")||'<p class="small">No equipment found.</p>';
+
+ $("list").innerHTML=packing.map(p=>`
+ <div class="item row">
+  <label style="flex:1">
+   <input type="checkbox" data-check="${p.id}" ${p.done?"checked":""}>
+   ${safe(p.name)}
+  </label>
+  <span class="small">${grams(p.weight)}</span>
+ </div>`).join("")||'<p class="small">No packing list yet.</p>';
+
+ const done=packing.filter(x=>x.done).length;
+ const percent=packing.length?Math.round(done/packing.length*100):0;
+ $("progressText").textContent=done+" of "+packing.length+" packed";
+ $("progressPercent").textContent=percent+"%";
+ $("progressBar").style.width=percent+"%";
+
+ $("trips").innerHTML="<h2>Past trips</h2>"+trips.map(t=>`
+ <div class="item">
+ <strong>${safe(t.title)}</strong>
+ <div class="small">${safe(t.date)}</div>
+ <p>${safe(t.notes)}</p></div>`).join("")||'<p class="small">No trips recorded yet.</p>';
 }
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
-document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-$(b.dataset.page).classList.remove("hidden");
-document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
-b.classList.add("active");update();
-});
+
+function page(name){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ $(name).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>
+  b.classList.toggle("active",b.dataset.page===name)
+ );
+ update();
+}
+
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>page(b.dataset.page));
+document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>page(b.dataset.jump));
+
 $("add").onclick=()=>{
-if(!$("name").value.trim())return alert("Enter an equipment name");
-gear.push({id:Date.now(),name:$("name").value.trim(),category:$("category").value,weight:Math.max(0,Number($("weight").value)||0),location:$("location").value.trim()});
-$("name").value="";$("weight").value="";$("location").value="";
-save();update();
+ const name=$("name").value.trim();
+ if(!name)return alert("Please enter an equipment name.");
+ gear.push({
+  id:Date.now()+Math.random(),
+  name,
+  category:$("category").value,
+  weight:Math.max(0,Number($("weight").value)||0),
+  quantity:Math.max(1,Number($("quantity").value)||1),
+  location:$("location").value.trim()
+ });
+ $("name").value="";
+ $("weight").value="";
+ $("quantity").value="1";
+ $("location").value="";
+ save();update();
 };
+
 $("items").onclick=e=>{
-if(e.target.dataset.delete){gear=gear.filter(g=>g.id!=e.target.dataset.delete);save();update()}
+ const id=e.target.dataset.delete;
+ if(id&&confirm("Remove this equipment item?")){
+  gear=gear.filter(g=>String(g.id)!==id);
+  save();update();
+ }
 };
 $("search").oninput=update;
+$("filter").onchange=update;
+
 $("make").onclick=()=>{
-packing=gear.map(g=>({id:g.id,name:g.name,weight:g.weight,done:false}));
-save();update();
+ packing=gear.map(g=>({
+  id:g.id,
+  name:g.name,
+  weight:g.weight*g.quantity,
+  done:false
+ }));
+ save();update();
 };
+
 $("list").onchange=e=>{
-if(e.target.dataset.check){let p=packing.find(x=>x.id==e.target.dataset.check);if(p)p.done=e.target.checked;save();update()}
+ const id=e.target.dataset.check;
+ if(id){
+  const p=packing.find(x=>String(x.id)===id);
+  if(p)p.done=e.target.checked;
+  save();update();
+ }
 };
-["food","water","other"].forEach(id=>$(id).oninput=update);
+$("clear").onclick=()=>{
+ packing.forEach(p=>p.done=false);
+ save();update();
+};
+
+["food","water","other"].forEach(id=>{
+ $(id).oninput=()=>{
+  extras[id]=Math.max(0,Number($(id).value)||0);
+  $("total").textContent=grams(base()+extras.food+extras.water+extras.other);
+  save();
+ };
+});
+
 $("saveTrip").onclick=()=>{
-if(!$("title").value.trim())return alert("Enter a trip name");
-trips.push({title:$("title").value,date:$("date").value,notes:$("notes").value});
-save();$("title").value="";$("notes").value="";update();
+ const title=$("title").value.trim();
+ if(!title)return alert("Please enter a trip name.");
+ trips.push({
+  title,
+  date:$("date").value,
+  notes:$("notes").value
+ });
+ $("title").value="";
+ $("notes").value="";
+ save();update();
 };
+
+$("print").onclick=()=>{
+ const title=$("trip").value||"Packing list";
+ const content=packing.map(p=>(p.done?"☑ ":"☐ ")+p.name+" – "+grams(p.weight)).join("\n");
+ const w=window.open("","_blank");
+ if(!w)return alert("Please allow pop-ups to print your packing list.");
+ w.document.write("<html><head><title>"+safe(title)+"</title></head><body style='font-family:Arial;padding:25px'><h1>TrailBase</h1><h2>"+safe(title)+"</h2><pre style='white-space:pre-wrap;font:16px Arial'>"+safe(content)+"</pre></body></html>");
+ w.document.close();w.print();
+};
+
 $("export").onclick=()=>{
-let blob=new Blob([JSON.stringify({gear,packing,trips},null,2)],{type:"application/json"});
-let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="trailbase-backup.json";a.click();
+ const data={app:"TrailBase",version:1,gear,packing,trips,extras};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="trailbase-backup.json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
+
 $("import").onclick=async()=>{
-let f=$("restore").files[0];if(!f)return alert("Choose a backup file");
-try{let d=JSON.parse(await f.text());if(!Array.isArray(d.gear)||!Array.isArray(d.packing)||!Array.isArray(d.trips))throw Error();if(!confirm("Replace current data?"))return;gear=d.gear;packing=d.packing;trips=d.trips;save();update();alert("Backup restored");}catch(e){alert("Invalid backup file")}
+ const file=$("restore").files[0];
+ if(!file)return alert("Please select a backup file.");
+ try{
+  const d=JSON.parse(await file.text());
+  if(!Array.isArray(d.gear)||!Array.isArray(d.packing)||!Array.isArray(d.trips))throw Error();
+  if(!confirm("Replace your current TrailBase data?"))return;
+  gear=d.gear;packing=d.packing;trips=d.trips;extras=d.extras||extras;
+  save();update();alert("Backup restored successfully.");
+ }catch(e){alert("Invalid TrailBase backup file.")}
 };
+
+load();
 update();
+
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./service-worker.js")
+   .catch(error=>console.error("Offline setup failed:",error));
+ });
+}
 </script>
 </body>
 </html>
